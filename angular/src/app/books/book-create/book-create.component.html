@@ -1,0 +1,42 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title">Create Book</h5>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="mb-3">
+        <label class="form-label" for="name">Name</label>
+        <input type="text" class="form-control" id="name" formControlName="name" />
+        <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="text-danger">
+          Name is required
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label" for="type">Type</label>
+        <input type="text" class="form-control" id="type" formControlName="type" />
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label" for="publishDate">Publish Date</label>
+        <input type="date" class="form-control" id="publishDate" formControlName="publishDate" />
+        <div *ngIf="form.get('publishDate')?.invalid && form.get('publishDate')?.touched" class="text-danger">
+          Publish Date is required
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label" for="price">Price</label>
+        <input type="number" class="form-control" id="price" formControlName="price" step="0.01" />
+        <div *ngIf="form.get('price')?.invalid && form.get('price')?.touched" class="text-danger">
+          Price is required and must be a positive number
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <button type="submit" class="btn btn-primary me-2" [disabled]="form.invalid">Save</button>
+        <button type="button" class="btn btn-secondary" [routerLink]="'/books'">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

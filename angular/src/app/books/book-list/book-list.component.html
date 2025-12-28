@@ -1,0 +1,53 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row">
+      <div class="col col-md-6">
+        <h5 class="card-title">Books</h5>
+      </div>
+      <div class="col-md-6 text-end">
+        <button 
+          class="btn btn-primary"
+          type="button"
+          [routerLink]="'/books/create'">
+          <i class="fas fa-plus me-2"></i>
+          Create New Book
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Publish Date</th>
+            <th>Price</th>
+            <th style="width: 150px">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let book of books">
+            <td>{{ book.name }}</td>
+            <td>{{ book.type }}</td>
+            <td>{{ book.publishDate | date }}</td>
+            <td>{{ book.price | currency }}</td>
+            <td>
+              <button 
+                class="btn btn-sm btn-primary me-2"
+                [routerLink]="'/books/edit/' + book.id">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button 
+                class="btn btn-sm btn-danger"
+                (click)="delete(book.id)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
