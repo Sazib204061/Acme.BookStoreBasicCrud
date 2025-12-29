@@ -59,6 +59,7 @@ services:
       AuthServer__RequireHttpsMetadata: "false"
       OpenIddict__CertificatePath: "./certs/openiddict.pfx"
       AuthServer__CertificatePassPhrase: "b4a9b876-638f-4af6-b04f-c6e54d30bce0"
+      App_HealthChecksUrl: "http://localhost:8080/health-status"
     ports:
       - "8080:80"
     depends_on:
@@ -79,9 +80,64 @@ services:
     networks:
       - bookstore
 
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+      - tempo
+    networks:
+      - bookstore
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - bookstore
+
+  loki:
+    image: grafana/loki:latest
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/loki-config.yml
+    volumes:
+      - ./loki-config.yml:/etc/loki/loki-config.yml
+    networks:
+      - bookstore
+
+  promtail:
+    image: grafana/promtail:latest
+    command: -config.file=/etc/promtail/promtail.yml
+    volumes:
+      - ./promtail.yml:/etc/promtail/promtail.yml
+      - ./Logs:/app/Logs:ro
+    depends_on:
+      - loki
+    networks:
+      - bookstore
+  tempo:
+    image: grafana/tempo:latest
+    ports:
+      - "3200:3200"
+      - "4317:4317"
+      - "4318:4318"
+    volumes:
+      - ./tempo.yml:/etc/tempo/tempo.yml
+    command: -config.file=/etc/tempo/tempo.yml
+    networks:
+      - bookstore
+
 volumes:
   postgres_data:
   pgadmin_data:
+  grafana_data:
 
 networks:
   bookstore:
